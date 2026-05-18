@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Meraj Uddin | Clinical Psychologist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#5423E7',
+                        brandLight: '#6333f0',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+        
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes slideIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes blurIn { from{opacity:0;filter:blur(12px)} to{opacity:1;filter:blur(0)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+        @keyframes pulse-slow { 0%,100%{opacity:0.2} 50%{opacity:0.4} }
+        @keyframes countUp { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+        .animate-fadeIn { animation: fadeIn 0.8s ease-out both; }
+        .animate-slideIn { animation: slideIn 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+        .animate-blurIn { animation: blurIn 1s ease-out both; }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+
+        .delay-75 { animation-delay: 75ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-150 { animation-delay: 150ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+        .glass-light { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5); }
+
+        .text-gradient { background: linear-gradient(to right, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .card-hover { transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(84,35,231,0.25); }
+
+        .img-hover img { transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+        .img-hover:hover img { transform: scale(1.05); }
+
+        .blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blob-morph 8s ease-in-out infinite;
+        }
+        @keyframes blob-morph {
+            0%,100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+
+        .nav-scrolled { background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
+
+        html { scroll-behavior: smooth; }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+            transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* Mobile menu */
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .stress-meter { transition: width 1.5s cubic-bezier(0.16,1,0.3,1); }
+        
+    </style>
+
+  
+    <!-- Toast Notification -->
+    <div id="toast" class="toast bg-green-500 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+        <iconify-icon icon="lucide:check-circle" width="24"></iconify-icon>
+        <span id="toastMsg">Message sent successfully!</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center text-white font-oswald font-bold text-lg group-hover:scale-110 transition-transform">M</div>
+                <span class="text-white font-oswald font-semibold text-lg tracking-tight">Dr. Meraj Uddin</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-white/70 hover:text-white text-sm font-medium transition-colors">About</a>
+                <a href="#services" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Services</a>
+                <a href="#stress" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Zahni Stress</a>
+                <a href="#testimonials" class="text-white/70 hover:text-white text-sm font-medium transition-colors">Testimonials</a>
+                <a href="#contact" class="bg-brand hover:bg-brandLight text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-all hover:shadow-[0_0_20px_rgba(84,35,231,0.4)]">Contact</a>
+            </div>
+
+            <button id="menuBtn" class="md:hidden text-white p-2" onclick="toggleMenu()">
+                <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-dark/98 backdrop-blur-lg flex flex-col items-center justify-center gap-8">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-white"><iconify-icon icon="lucide:x" width="28"></iconify-icon></button>
+        <a href="#about" onclick="toggleMenu()" class="text-white text-2xl font-oswald font-medium">About</a>
+        <a href="#services" onclick="toggleMenu()" class="text-white text-2xl font-oswald font-medium">Services</a>
+        <a href="#stress" onclick="toggleMenu()" class="text-white text-2xl font-oswald font-medium">Zahni Stress</a>
+        <a href="#testimonials" onclick="toggleMenu()" class="text-white text-2xl font-oswald font-medium">Testimonials</a>
+        <a href="#" onclick="toggleMenu()" class="bg-brand text-white text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-full mt-4">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen bg-dark flex items-center overflow-hidden">
+        <!-- Blobs -->
+        <div class="absolute top-20 -left-32 w-96 h-96 bg-brand/20 blob animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-0 w-72 h-72 bg-purple-500/15 blob" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-32 lg:py-0 w-full">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Text -->
+                <div class="lg:col-span-6 relative z-10">
+                    <div class="animate-fadeIn">
+                        <span class="inline-flex items-center gap-2 glass text-white/80 text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-8">
+                            <iconify-icon icon="lucide:brain" width="14" class="text-brand"></iconify-icon>
+                            Clinical Psychologist
+                        </span>
+                    </div>
+                    
+                    <h1 class="font-oswald font-bold text-5xl lg:text-7xl xl:text-8xl text-white uppercase tracking-tighter leading-[0.85] animate-slideIn delay-100">
+                        Dr. Meraj<br>
+                        <span class="text-gradient">Uddin</span>
+                    </h1>
+                    
+                    <p class="text-white/60 text-base lg:text-lg font-light leading-relaxed mt-8 max-w-lg animate-slideIn delay-200">
+                        Aap ke zahni dard, stress, anxiety aur depression ka ilaaj — scientifically proven methods se. Aapki sehat meri pehli priority hai.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mt-10 animate-slideIn delay-300">
+                        <a href="#contact" class="bg-brand hover:bg-brandLight text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:shadow-[0_0_20px_rgba(84,35,231,0.4)] flex items-center gap-2">
+                            Appointment Book Karein
+                            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </a>
+                        <a href="#stress" class="glass text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:bg-white/15 flex items-center gap-2">
+                            Stress Padhein
+                            <iconify-icon icon="lucide:book-open" width="16"></iconify-icon>
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-14 animate-slideIn delay-500">
+                        <div>
+                            <div class="font-oswald font-bold text-3xl lg:text-4xl text-white">2+</div>
+                            <div class="text-white/40 text-xs mt-1">Saal Tajurba</div>
+                        </div>
+                        <div>
+                            <div class="font-oswald font-bold text-3xl lg:text-4xl text-white">100+</div>
+                            <div class="text-white/40 text-xs mt-1">Mareez</div>
+                        </div>
+                        <div>
+                            <div class="font-oswald font-bold text-3xl lg:text-4xl text-white">80%</div>
+                            <div class="text-white/40 text-xs mt-1">Better Results</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="lg:col-span-6 relative animate-blurIn delay-300">
+                    <div class="relative h-[400px] lg:h-[600px]">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand/30 to-purple-500/20 rounded-3xl transform rotate-3 scale-95"></div>
+                        <img src="./Screenshot_20260519-000033-742.png" alt="Dr. Meraj Uddin" class="relative w-full h-full object-cover rounded-3xl shadow-2xl">
+                        
+                        <!-- Floating Card -->
+                        <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-5 animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                                    <iconify-icon icon="lucide:heart-pulse" width="24" class="text-green-400"></iconify-icon>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold text-sm">Mental Wellness</div>
+                                    <div class="text-white/50 text-xs">24/7 Support Available</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card 2 -->
+                        <div class="absolute -top-4 -right-4 glass rounded-2xl p-4 animate-float" style="animation-delay: 1.5s;">
+                            <div class="flex items-center gap-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">A</div>
+                                    <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white text-xs font-bold">B</div>
+                                    <div class="w-8 h-8 rounded-full bg-pink-500 flex items-center justify-center text-white text-xs font-bold">C</div>
+                                </div>
+                                <div class="text-white/70 text-xs">100+ Trust</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fadeIn delay-700">
+            <span class="text-white/30 text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+            <div class="w-px h-8 bg-gradient-to-b from-white/30 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image -->
+                <div class="relative img-hover">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="./Screenshot_20260519-001403-058.png" alt="Counseling Room" class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="glass-light rounded-2xl p-5">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center">
+                                        <iconify-icon icon="lucide:award" width="28" class="text-white"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="font-oswald font-semibold text-dark text-lg">Certified Therapist</div>
+                                        <div class="text-dark/50 text-sm">Mardan Clinical Psychology — Registered</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative -->
+                    <div class="absolute -z-10 -top-6 -left-6 w-full h-full border-2 border-brand/20 rounded-3xl"></div>
+                </div>
+
+                <!-- Text -->
+                <div>
+                    <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Mere Baare Mein</span>
+                    <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                        Aap Ka <span class="text-gradient">Zahni Dost</span> Aur Therapist
+                    </h2>
+                    <p class="text-dark/60 text-base font-light leading-relaxed mt-6">
+                        Main Dr. Meraj Uddin, ek qualified clinical psychologist hoon. Mujhe 2 saal se zyada tajurba hai mental health ke field mein. Maine hazaron logon ko unke zahni stress, anxiety, depression aur doosri psychological problems se nikalne mein madad ki hai.
+                    </p>
+                    <p class="text-dark/60 text-base font-light leading-relaxed mt-4">
+                        Mera maqsad hai ke har shakhs ko yeh samajh milay ke zahni bimari koi kamzori nahi — ek illness hai jo ilaaj ki zaroorat rakhti hai. Main CBT, REBT, aur mindfulness-based therapies use karta hoon.
+                    </p>
+
+                    <!-- Qualifications -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 card-hover cursor-default">
+                            <div class="w-10 h-10 bg-brand/10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:graduation-cap" width="20" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-dark text-sm">Mardan Clinical Psychology</div>
+                                <div class="text-dark/40 text-xs mt-0.5">University Certified</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 card-hover cursor-default">
+                            <div class="w-10 h-10 bg-brand/10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:shield-check" width="20" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-dark text-sm">Licensed Therapist</div>
+                                <div class="text-dark/40 text-xs mt-0.5">Govt. Registered</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 card-hover cursor-default">
+                            <div class="w-10 h-10 bg-brand/10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:book-brain" width="20" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-dark text-sm">CBT & REBT Expert</div>
+                                <div class="text-dark/40 text-xs mt-0.5">Mental Stress</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 card-hover cursor-default">
+                            <div class="w-10 h-10 bg-brand/10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:users" width="20" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-dark text-sm">100+ Sessions</div>
+                                <div class="text-dark/40 text-xs mt-0.5">Successful Treatments</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 lg:py-32 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Meri Services</span>
+                <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                    Zahni Sehat Ke <span class="text-gradient">Liye</span> Services
+                </h2>
+                <p class="text-dark/60 text-base font-light leading-relaxed mt-4">
+                    Har shakhs ki zahni zaroorat alag hoti hai. Main har problem ke liye specialized treatment offer karta hoon.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:brain" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Anxiety Treatment</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Ghabrahat, palpitations aur panic attacks ka ilaaj CBT aur exposure therapy se.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:cloud-rain" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Depression Counseling</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Udaas aur niraash mood, interest ki kami aur sukoon ki talash — behavioral activation se.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:flame" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Stress Management</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Zahni stress se nijat ke liye relaxation techniques aur mindfulness training.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:heart-handshake" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Relationship Counseling</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Shadi, family ya relationship issues — communication aur bonding improve karein.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:baby" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Child Psychology</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Bachon ki zahni sehat, behavior issues, exam stress aur confidence building.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default group">
+                    <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                        <iconify-icon icon="lucide:moon" width="28" class="text-brand group-hover:text-white transition-colors"></iconify-icon>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Sleep Therapy</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">
+                        Neend ki kami, insomnia aur disturbed sleep pattern ka ilaaj — sleep hygiene techniques.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn More <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental Stress Section -->
+    <section id="stress" class="relative overflow-hidden">
+        <!-- Stress Info Part 1 -->
+        <div class="bg-dark py-24 lg:py-32 relative">
+            <div class="absolute inset-0 bg-[url('https://picsum.photos/seed/dark-brain-stress/1600/900.jpg')] bg-cover bg-center opacity-10"></div>
+            <div class="absolute top-0 left-1/4 w-80 h-80 bg-brand/10 blob animate-pulse-slow"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="inline-flex items-center gap-2 glass text-white/80 text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6">
+                            <iconify-icon icon="lucide:alert-triangle" width="14" class="text-red-400"></iconify-icon>
+                            Zahni Stress — Samjhein
+                        </span>
+                        <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-white uppercase tracking-tight leading-[0.95]">
+                            Zahni Stress <span class="text-gradient">Kya Hai?</span>
+                        </h2>
+                        <p class="text-white/60 text-base font-light leading-relaxed mt-6">
+                            Zahni stress woh halat hai jab aapka zehan kisi baat ka bojh uthata hai aur aapko mehsoos hota hai ke aap apne aap par control nahi rakhte. Yeh ek aam psychological response hai jo har insaan ko hoti hai — lekin jab yeh zyada barh jata hai toh yeh dangerous ho jata hai.
+                        </p>
+                        <p class="text-white/60 text-base font-light leading-relaxed mt-4">
+                            Stress aapka jism bhi affect karta hai — high blood pressure, weak immune system, headaches, aur digestive issues sab stress ki wajah se ho sakte hain.
+                        </p>
+
+                        <!-- Stress Symptoms -->
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <iconify-icon icon="lucide:x" width="12" class="text-red-400"></iconify-icon>
+                                </div>
+                                <span class="text-white/70 text-sm">Lagatar ghabrahat aur pareshan rehna</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <iconify-icon icon="lucide:x" width="12" class="text-red-400"></iconify-icon>
+                                </div>
+                                <span class="text-white/70 text-sm">Neend na aana ya zyada neend aana</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <iconify-icon icon="lucide:x" width="12" class="text-red-400"></iconify-icon>
+                                </div>
+                                <span class="text-white/70 text-sm">Khaana khane ka shauq khatam hona</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <iconify-icon icon="lucide:x" width="12" class="text-red-400"></iconify-icon>
+                                </div>
+                                <span class="text-white/70 text-sm">Dil ki dhadkan tez hona aur chest pain</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-red-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <iconify-icon icon="lucide:x" width="12" class="text-red-400"></iconify-icon>
+                                </div>
+                                <span class="text-white/70 text-sm">Gussa aana ya rone ka man hona</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stress Image -->
+                    <div class="relative img-hover">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://picsum.photos/seed/mental-stress-anxiety/700/850.jpg" alt="Zahni Stress" class="w-full h-[500px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent rounded-3xl"></div>
+                        </div>
+                        
+                        <!-- Stress Level Indicator -->
+                        <div class="absolute bottom-8 left-8 right-8 glass rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-white/70 text-xs font-bold uppercase tracking-wider">Stress Level in Pakistan</span>
+                                <span class="text-red-400 font-oswald font-bold text-lg">74%</span>
+                            </div>
+                            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="stress-meter h-full bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 rounded-full" style="width: 0%" data-width="74%"></div>
+                            </div>
+                            <p class="text-white/40 text-xs mt-2">*Pakistan Mental Health Survey 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stress Solutions Part -->
+        <div class="bg-white py-24 lg:py-32 relative overflow-hidden">
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand/5 rounded-full blur-3xl"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- Solutions Image -->
+                    <div class="relative order-2 lg:order-1 img-hover">
+                        <div class="rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="./zahni.png" alt="Stress Relief" class="w-full h-[500px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/40 to-transparent rounded-3xl"></div>
+                        </div>
+                        <!-- Floating Positive Card -->
+                        <div class="absolute -top-6 -right-6 bg-green-500 text-white rounded-2xl p-5 shadow-xl animate-float">
+                            <iconify-icon icon="lucide:smile" width="32"></iconify-icon>
+                            <div class="text-xs font-bold mt-2 uppercase tracking-wider">Recovery Possible!</div>
+                        </div>
+                    </div>
+
+                    <!-- Solutions Text -->
+                    <div class="order-1 lg:order-2">
+                        <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Ilaaj Aur Hal</span>
+                        <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                            Stress Se <span class="text-gradient">Nijat</span> Kaisay?
+                        </h2>
+                        <p class="text-dark/60 text-base font-light leading-relaxed mt-6">
+                            Zahni stress ka ilaaj mumkin hai — aur main aapko is se nikalne mein madad karunga. Neeche kuch ahem tareeqay hain jo main apne sessions mein use karta hoon:
+                        </p>
+
+                        <!-- Solutions List -->
+                        <div class="space-y-5 mt-8">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 card-hover cursor-default">
+                                <div class="w-12 h-12 bg-brand rounded-2xl flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:message-circle" width="22" class="text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-dark">CBT (Cognitive Behavioral Therapy)</h4>
+                                    <p class="text-dark/50 text-sm mt-1">Aapke negative sochon ko identify karke unhe change karna — scientifically sab se proven method.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 card-hover cursor-default">
+                                <div class="w-12 h-12 bg-purple-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:wind" width="22" class="text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-dark">Mindfulness & Breathing</h4>
+                                    <p class="text-dark/50 text-sm mt-1">Deep breathing, meditation aur present moment mein rehna — stress ko turant kam karta hai.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 card-hover cursor-default">
+                                <div class="w-12 h-12 bg-pink-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:pen-line" width="22" class="text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-dark">Journaling & Self-Monitoring</h4>
+                                    <p class="text-dark/50 text-sm mt-1">Apne feelings aur thoughts ko likhna — zehan ko saaf karne ka ek behtareen tareeqa.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 card-hover cursor-default">
+                                <div class="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:dumbbell" width="22" class="text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-dark">Lifestyle Modification</h4>
+                                    <p class="text-dark/50 text-sm mt-1">Exercise, proper diet, aur sleep schedule — jism se zehan dono theek hote hain.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Self-Assessment -->
+        <div class="bg-brand py-20 lg:py-24 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-10 left-10 w-64 h-64 bg-white/5 blob"></div>
+                <div class="absolute bottom-10 right-10 w-48 h-48 bg-white/10 blob" style="animation-delay: 3s;"></div>
+            </div>
+            <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+                <h2 class="font-oswald font-semibold text-3xl lg:text-5xl text-white uppercase tracking-tight leading-[0.95]">
+                    Apna Stress <span class="text-white/60">Check Karein</span>
+                </h2>
+                <p class="text-white/60 text-base font-light leading-relaxed mt-4 max-w-2xl mx-auto">
+                    Neeche diye gaye sawalat ke jawab dein aur apna stress level jaanein. Yeh ek basic self-assessment hai — proper diagnosis ke liye mujh se rabta karein.
+                </p>
+
+                <div id="quizContainer" class="mt-10 bg-white/10 backdrop-blur-sm rounded-3xl p-8 lg:p-12">
+                    <div id="quizQuestions"></div>
+                    <div id="quizResult" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 lg:py-32 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Mareezon Ki Raye</span>
+                <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                    Log Kya <span class="text-gradient">Kehte Hain?</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default">
+                    <div class="flex gap-1 mb-4">
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400" style="fill:currentColor"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                    </div>
+                    <p class="text-dark/60 text-sm font-light leading-relaxed">
+                        "Main 2 saal se severe anxiety mein tha. Dr. Meraj ki CBT therapy ne meri zindagi badal di. Ab main normal life jeeta hoon. Bohat shukriya!"
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-brand rounded-full flex items-center justify-center text-white font-bold text-sm">A</div>
+                        <div>
+                            <div class="font-semibold text-dark text-sm">Nowshad Khan</div>
+                            <div class="text-dark/40 text-xs">Wana — Anxiety Patient</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default">
+                    <div class="flex gap-1 mb-4">
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                    </div>
+                    <p class="text-dark/60 text-sm font-light leading-relaxed">
+                        "Meri shadi mein bohat problems thi. Dr. Meraj ne dono ko counseling di aur ab humari life mein sukoon hai. Unka tareeqa bohat acha hai."
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-sm">F</div>
+                        <div>
+                            <div class="font-semibold text-dark text-sm">Fatima & Ali</div>
+                            <div class="text-dark/40 text-xs">Karachi — Couples Therapy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-3xl p-8 card-hover cursor-default">
+                    <div class="flex gap-1 mb-4">
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                        <iconify-icon icon="lucide:star" width="18" class="text-yellow-400"></iconify-icon>
+                    </div>
+                    <p class="text-dark/60 text-sm font-light leading-relaxed">
+                        "Mere bete ki parhai mein stress tha aur wo bohat chupa rehta tha. Dr. Meraj ne usse khul kar baat karwayi. Ab uska confidence bohat zyada hai."
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">S</div>
+                        <div>
+                            <div class="font-semibold text-dark text-sm">Sana Rashid</div>
+                            <div class="text-dark/40 text-xs">Islamabad — Child Psychology</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 lg:py-32 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Kaise Kaam Karta Hai</span>
+                <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                    3 Simple <span class="text-gradient">Steps</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-brand/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-brand transition-all duration-500">
+                        <span class="font-oswald font-bold text-3xl text-brand group-hover:text-white transition-colors">01</span>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Appointment Lein</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">Phone, WhatsApp ya form bharkar appointment book karein.</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-brand/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-brand transition-all duration-500">
+                        <span class="font-oswald font-bold text-3xl text-brand group-hover:text-white transition-colors">02</span>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Assessment Session</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">Pehli session mein aapki problem detail mein samjhi jayegi.</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-brand/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-brand transition-all duration-500">
+                        <span class="font-oswald font-bold text-3xl text-brand group-hover:text-white transition-colors">03</span>
+                    </div>
+                    <h3 class="font-oswald font-semibold text-xl text-dark uppercase tracking-tight">Treatment Start</h3>
+                    <p class="text-dark/50 text-sm font-light leading-relaxed mt-3">Personalized treatment plan ke sath regular sessions start honge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 bg-slate-50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand/20 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <span class="inline-block text-brand text-[10px] font-bold uppercase tracking-[0.2em] mb-4">Rabta Karein</span>
+                    <h2 class="font-oswald font-semibold text-4xl lg:text-5xl text-dark uppercase tracking-tight leading-[0.95]">
+                        Aaj Hi <span class="text-gradient">Contact</span> Karein
+                    </h2>
+                    <p class="text-dark/60 text-base font-light leading-relaxed mt-6">
+                        Koi bhi zahni masla ho — hesitate mat karein. Aapki baat completely confidential rahegi. Neeche diye gaye number par call ya WhatsApp karein.
+                    </p>
+
+                    <div class="space-y-6 mt-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:phone" width="24" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-dark/40 text-xs uppercase tracking-wider font-bold">Phone / WhatsApp</div>
+                                <div class="font-semibold text-dark text-lg mt-0.5">03065973774</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:mail" width="24" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-dark/40 text-xs uppercase tracking-wider font-bold">Email</div>
+                                <div class="font-semibold text-dark text-lg mt-0.5">merajwazir988@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:map-pin" width="24" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-dark/40 text-xs uppercase tracking-wider font-bold">Clinic Address</div>
+                                <div class="font-semibold text-dark text-lg mt-0.5">AbbotAbbad</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-brand/10 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <iconify-icon icon="lucide:clock" width="24" class="text-brand"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="text-dark/40 text-xs uppercase tracking-wider font-bold">Timing</div>
+                                <div class="font-semibold text-dark text-lg mt-0.5">24/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl p-8 lg:p-10 shadow-lg">
+                    <h3 class="font-oswald font-semibold text-2xl text-dark uppercase tracking-tight mb-6">Message Bhejein</h3>
+                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-5">
+                        <div>
+                            <label class="text-dark/50 text-xs font-bold uppercase tracking-wider mb-2 block">Aapka Naam</label>
+                            <input type="text" required placeholder="Apna naam likhein" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-dark placeholder-dark/30 text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-dark/50 text-xs font-bold uppercase tracking-wider mb-2 block">Phone Number</label>
+                            <input type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-dark placeholder-dark/30 text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-dark/50 text-xs font-bold uppercase tracking-wider mb-2 block">Problem Type</label>
+                            <select required class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-dark text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select karein</option>
+                                <option>Anxiety / Ghabrahat</option>
+                                <option>Depression / Udaasi</option>
+                                <option>Zahni Stress</option>
+                                <option>Relationship Issues</option>
+                                <option>Child Psychology</option>
+                                <option>Sleep Problems</option>
+                                <option>Other / Doosra</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-dark/50 text-xs font-bold uppercase tracking-wider mb-2 block">Apni Problem Likhein</label>
+                            <textarea required rows="4" placeholder="Apni problem detail mein batayein..." class="w-full px-5 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-dark placeholder-dark/30 text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-brand hover:bg-brandLight text-white text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:shadow-[0_0_20px_rgba(84,35,231,0.4)] flex items-center justify-center gap-2">
+                            <span>Message Send Karein</span>
+                            <iconify-icon icon="lucide:send" width="16"></iconify-icon>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-dark py-20 lg:py-24 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/3 w-96 h-96 bg-brand/15 blob animate-pulse-slow"></div>
+            <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-purple-500/10 blob" style="animation-delay: 2s;"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-oswald font-semibold text-3xl lg:text-5xl text-white uppercase tracking-tight leading-[0.95]">
+                Zahni Dard Ko <span class="text-gradient">Ignor Mat Karein</span>
+            </h2>
+            <p class="text-white/60 text-base font-light leading-relaxed mt-6 max-w-2xl mx-auto">
+                Har zahni problem ka hal hai — bas sahi waqt par sahi madad chahiye. Aaj hi appointment book karein aur apni zindagi mein sukoon lao.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-10">
+                <a href="#contact" class="bg-brand hover:bg-brandLight text-white text-xs font-bold uppercase tracking-wider px-10 py-4 rounded-full transition-all hover:shadow-[0_0_20px_rgba(84,35,231,0.4)] flex items-center gap-2">
+                    Abhi Contact Karein
+                    <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </a>
+                <a href="" class="glass text-white text-xs font-bold uppercase tracking-wider px-10 py-4 rounded-full transition-all hover:bg-white/15 flex items-center gap-2">
+                    <iconify-icon icon="lucide:phone" width="16"></iconify-icon>
+                    Call Karein
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand rounded-xl flex items-center justify-center text-white font-oswald font-bold text-lg">M</div>
+                    <div>
+                        <span class="text-white font-oswald font-semibold">Dr. Meraj Uddin</span>
+                        <div class="text-white/30 text-xs">Clinical Psychologist</div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4">
+                    <a href="https://www.facebook.com/meraj.ud.in.50862" class="w-10 h-10 glass rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-all">
+                        <iconify-icon icon="lucide:facebook" width="18"></iconify-icon>
+                    </a>
+                    <a href="https://www.tiktok.com/@merajwazir16?_r=1&_t=Zs-96TJZm4XsJh" 
+   class="w-10 h-10 glass rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-all">
+    
+    <iconify-icon icon="logos:tiktok-icon" width="18"></iconify-icon>
+    
+</a>
+                    <a href="https://wa.me/+923065973774" 
+   class="w-10 h-10 glass rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/15 transition-all">
+    
+    <iconify-icon icon="logos:whatsapp-icon" width="18"></iconify-icon>
+    
+</a>
+                    
+                </div>
+                <div class="text-right">
+                    <div class="text-white/30 text-xs">© 2025 Dr. Meraj Uddin. All rights reserved.</div>
+                    <div class="text-white/20 text-xs mt-1">Designed with <iconify-icon icon="lucide:heart" width="10" class="text-red-400 inline"></iconify-icon> for Mental Health</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+923065973774" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+        <iconify-icon icon="lucide:message-circle" width="28" class="text-white"></iconify-icon>
+    </a>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0})" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-brand rounded-full flex items-center justify-center text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-brandLight hover:scale-110">
+        <iconify-icon icon="lucide:arrow-up" width="20">
